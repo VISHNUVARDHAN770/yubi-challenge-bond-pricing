@@ -1,0 +1,123 @@
+{
+  "settlement_date": "2026-06-15",
+  "market_curve": {
+    "curve_id": "INR_GSEC_AAA_2026",
+    "as_of_date": "2026-06-15",
+    "interpolation": "LOG_LINEAR_DF",
+    "points": [
+      ["0.25", "0.0645"],
+      ["0.50", "0.0660"],
+      ["1.00", "0.0675"],
+      ["2.00", "0.0690"],
+      ["3.00", "0.0702"],
+      ["5.00", "0.0718"],
+      ["7.00", "0.0725"],
+      ["10.00", "0.0732"]
+    ]
+  },
+  "demand_spec": {
+    "model_type": "ISO_ELASTIC",
+    "reference_price_pct": "100.00",
+    "reference_quantity": "50000000",
+    "elasticity": "-1.85"
+  },
+  "bonds": [
+    {
+      "bond_id": "YUBI-NCD-AAA-2030",
+      "issue_date": "2025-06-15",
+      "maturity_date": "2030-06-15",
+      "face_value": "1000",
+      "coupon_rate": "0.0845",
+      "frequency": 2,
+      "day_count": "ACT/365",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "coupon_type": "FIXED",
+      "credit_spread_bps": "95"
+    },
+    {
+      "bond_id": "YUBI-AMORT-NBFC-2029",
+      "issue_date": "2025-01-15",
+      "maturity_date": "2029-01-15",
+      "face_value": "10000",
+      "coupon_rate": "0.0920",
+      "frequency": 2,
+      "day_count": "ACT/365",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "coupon_type": "FIXED",
+      "credit_spread_bps": "165",
+      "amortization_schedule": [
+        ["2027-01-15", "0.25"],
+        ["2028-01-15", "0.25"],
+        ["2029-01-15", "0.50"]
+      ]
+    },
+    {
+      "bond_id": "YUBI-STEPUP-INFRA-2031",
+      "issue_date": "2025-03-31",
+      "maturity_date": "2031-03-31",
+      "face_value": "1000",
+      "coupon_rate": "0.0780",
+      "frequency": 1,
+      "day_count": "30/360",
+      "business_day_convention": "FOLLOWING",
+      "coupon_type": "STEP_UP",
+      "step_schedule": [
+        ["2028-03-31", "0.0850"],
+        ["2030-03-31", "0.0910"]
+      ],
+      "credit_spread_bps": "120"
+    },
+    {
+      "bond_id": "YUBI-ZCB-2028",
+      "issue_date": "2025-06-15",
+      "maturity_date": "2028-06-15",
+      "face_value": "1000",
+      "coupon_rate": "0",
+      "frequency": 0,
+      "day_count": "ACT/ACT_ISDA",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "coupon_type": "ZERO_COUPON",
+      "credit_spread_bps": "110"
+    },
+    {
+      "bond_id": "YUBI-FRN-CAPFLOOR-2029",
+      "issue_date": "2025-06-15",
+      "maturity_date": "2029-06-15",
+      "face_value": "1000",
+      "coupon_rate": "0.0700",
+      "frequency": 4,
+      "day_count": "ACT/360",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "coupon_type": "FLOATING",
+      "floating_spread": "0.0135",
+      "floor_rate": "0.0750",
+      "cap_rate": "0.0950",
+      "credit_spread_bps": "135"
+    },
+    {
+      "bond_id": "YUBI-CALLABLE-STUB-2031",
+      "issue_date": "2025-11-01",
+      "first_coupon_date": "2026-06-15",
+      "maturity_date": "2031-06-15",
+      "face_value": "1000",
+      "coupon_rate": "0.0890",
+      "frequency": 2,
+      "day_count": "ACT/ACT_ICMA",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "coupon_type": "FIXED",
+      "credit_spread_bps": "140",
+      "call_put_schedule": [
+        {
+          "exercise_date": "2028-06-15",
+          "strike_price_pct": "101.50",
+          "option_type": "CALL"
+        },
+        {
+          "exercise_date": "2029-06-15",
+          "strike_price_pct": "100.50",
+          "option_type": "CALL"
+        }
+      ]
+    }
+  ]
+}
